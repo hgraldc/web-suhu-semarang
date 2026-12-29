@@ -1,0 +1,31 @@
+{
+  "location": "Semarang, Jawa Tengah",
+  "unit": "Celsius",
+  "target": "next_day_max_temperature",
+  "raw_source_column": "Tx",
+  "window_days": 14,
+  "window_order": "oldest_to_newest",
+  "window_input_shape": [
+    "batch",
+    14
+  ],
+  "missing_input": {
+    "method": "forward_fill",
+    "max_consecutive_days": 2,
+    "last_input_day_must_be_observed": true
+  },
+  "architecture": "LSTM",
+  "hidden_units": 10,
+  "seed": 2026,
+  "best_epoch": 90,
+  "weights_file": "model_suhu_semarang.pt",
+  "parameters": 531,
+  "scaling": {
+    "method": "standardization",
+    "mean_c": 32.37510593220339,
+    "scale_c": 1.5477242004448903,
+    "fit_first_date": "2020-01-01",
+    "fit_last_date": "2022-10-18",
+    "fit_uses_observed_training_values": true
+  }
+}

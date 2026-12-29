@@ -1,0 +1,317 @@
+:root {
+  --ink: #192f2a;
+  --muted-ink: #4c6058;
+  --paper: #f7f8f4;
+  --wash: #e9eee8;
+  --rule: #cbd8ce;
+  --control-border: #71877c;
+  --forest: #163932;
+  --panel-text: #f2f6ee;
+  --panel-muted: #cbdcd0;
+  --panel-rule: #5c766a;
+  --history: #25665d;
+  --prediction: #a94428;
+  --prediction-on-forest: #ffc8aa;
+  --baseline: #4d605b;
+  --focus: #315f51;
+  --display-font: "Segoe UI", system-ui, sans-serif;
+}
+
+.stMainBlockContainer {
+  max-inline-size: 76rem;
+  padding: clamp(3rem, 7vw, 5rem) clamp(1.25rem, 4vw, 3.5rem) 3rem;
+}
+
+.st-key-masthead {
+  padding-bottom: 1.35rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.st-key-masthead h1 {
+  font-family: var(--display-font);
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -.05em;
+  padding-top: 0;
+}
+
+.st-key-masthead [data-testid="stCaptionContainer"] p,
+.st-key-source-notes [data-testid="stCaptionContainer"] p {
+  color: var(--muted-ink);
+}
+
+.st-key-masthead [data-testid="stRadio"] [role="radiogroup"] {
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+
+.st-key-masthead [data-testid="stRadio"] label[data-baseweb="radio"] {
+  min-block-size: 44px;
+  border: 1px solid var(--control-border);
+  border-radius: .45rem;
+  margin: 0;
+  padding: .3rem .7rem;
+}
+
+.st-key-masthead [data-testid="stRadio"] label[data-baseweb="radio"]:has(input:checked) {
+  background: var(--wash);
+  border-color: var(--forest);
+  font-weight: 650;
+}
+
+.st-key-masthead [data-testid="stRadio"] label[data-baseweb="radio"]:hover {
+  background: var(--wash);
+}
+
+.st-key-mode-tools {
+  padding: .35rem 0 .55rem;
+}
+
+.st-key-mode-tools [data-testid="stMarkdownContainer"] p {
+  color: var(--muted-ink);
+  font-size: .9rem;
+}
+
+.st-key-mode-tools [data-testid="stMarkdownContainer"] strong {
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.st-key-mode-tools [data-testid="stButton"] {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.st-key-mode-tools [data-testid="stDateInput"] {
+  max-inline-size: 16rem;
+  margin-inline-start: auto;
+}
+
+.st-key-mode-tools [data-testid="stDateInput"] input,
+.st-key-mode-tools button,
+[data-testid="stExpander"] summary {
+  min-block-size: 44px;
+}
+
+.st-key-mode-tools button {
+  max-inline-size: 13rem;
+  background: var(--paper);
+  border: 1px solid var(--control-border);
+  border-radius: .45rem;
+}
+
+.st-key-mode-tools button:hover {
+  background: var(--wash);
+  border-color: var(--forest);
+  color: var(--forest);
+}
+
+.st-key-mode-tools button:active {
+  box-shadow: inset 0 0 0 1px var(--forest);
+}
+
+:is(main, [data-testid="stMain"]) :is(a[href], button:not(:disabled), summary, label[data-baseweb="radio"], select:not(:disabled)) {
+  cursor: pointer;
+}
+
+:is(main, [data-testid="stMain"]) :is(button:disabled, input:disabled, select:disabled) {
+  cursor: not-allowed;
+}
+
+:is(main, [data-testid="stMain"]) :is(a[href], button, summary, input, select):focus-visible,
+:is(main, [data-testid="stMain"]) label[data-baseweb="radio"]:has(input:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.forecast-panel {
+  box-sizing: border-box;
+  min-block-size: 21rem;
+  border-radius: .8rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--forest);
+  color: var(--panel-text);
+}
+
+.forecast-panel .forecast-model {
+  margin: 0 0 .35rem;
+  color: var(--panel-muted);
+  font-size: .97rem;
+  font-weight: 650;
+}
+
+.forecast-panel h2 {
+  color: var(--panel-text);
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.4;
+  padding: 0;
+  margin: 0;
+}
+
+.forecast-panel .forecast-number {
+  color: var(--prediction-on-forest);
+  font-family: var(--display-font);
+  font-size: clamp(3.1rem, 6.5vw, 6.25rem);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.06;
+  letter-spacing: -.065em;
+  margin: .8rem 0 1.4rem;
+}
+
+.forecast-number span {
+  font-size: .44em;
+  font-weight: 550;
+  letter-spacing: -.025em;
+  white-space: nowrap;
+}
+
+.forecast-comparison {
+  border-top: 1px solid var(--panel-rule);
+  margin: 0;
+  padding-top: .5rem;
+}
+
+.forecast-comparison div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  column-gap: .65rem;
+  row-gap: .12rem;
+  padding-top: .55rem;
+}
+
+.forecast-comparison dt {
+  color: var(--panel-muted);
+  font-size: .9rem;
+}
+
+.forecast-comparison dd {
+  margin: 0;
+  color: var(--panel-text);
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.chart-heading h2 {
+  font-family: var(--display-font);
+  font-size: 1.45rem;
+  letter-spacing: -.025em;
+  padding: 0;
+  margin: 0 0 .3rem;
+}
+
+.chart-heading p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem 1rem;
+  justify-content: space-between;
+  margin: 0;
+  color: var(--muted-ink);
+  font-size: .9rem;
+}
+
+.chart-heading span {
+  font-weight: 650;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem 1.1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  color: var(--muted-ink);
+  font-size: .82rem;
+}
+
+.chart-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: .48rem;
+}
+
+.swatch {
+  display: inline-block;
+  flex: 0 0 auto;
+}
+
+.swatch.history {
+  inline-size: 1rem;
+  border-top: 2px solid var(--history);
+}
+
+.swatch.prediction {
+  inline-size: .5rem;
+  block-size: .5rem;
+  background: var(--prediction);
+  transform: rotate(45deg);
+}
+
+.swatch.baseline {
+  inline-size: .5rem;
+  block-size: .5rem;
+  background: var(--baseline);
+}
+
+.swatch.actual {
+  border-inline: .33rem solid transparent;
+  border-bottom: .55rem solid var(--ink);
+}
+
+.st-key-source-notes {
+  border-top: 1px solid var(--rule);
+  margin-top: .25rem;
+  padding-top: .68rem;
+}
+
+[data-testid="stExpander"] details {
+  border-radius: .45rem;
+}
+
+@media (min-width: 46rem) and (max-width: 61rem) {
+  .forecast-panel {
+    padding: 1.25rem;
+  }
+
+  .forecast-panel .forecast-number {
+    font-size: clamp(2.8rem, 6vw, 4.6rem);
+  }
+}
+
+@media (max-width: 45.99rem) {
+  .stMainBlockContainer {
+    padding-inline: 1rem;
+  }
+
+  :is(.st-key-masthead, .st-key-mode-tools, .st-key-prediction-layout) [data-testid="stHorizontalBlock"] {
+    flex-direction: column;
+    align-items: stretch;
+    gap: .85rem;
+  }
+
+  :is(.st-key-masthead, .st-key-mode-tools, .st-key-prediction-layout) [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+    width: 100% !important;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .forecast-panel {
+    min-block-size: auto;
+  }
+
+  .st-key-mode-tools [data-testid="stDateInput"],
+  .st-key-mode-tools button {
+    max-inline-size: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stApp :is(button, a, label, summary) {
+    transition: none;
+  }
+}
